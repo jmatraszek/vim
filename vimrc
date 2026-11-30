@@ -6,7 +6,7 @@ source ~/.vim/bundle/pathogen/autoload/pathogen.vim
 source ~/.vim/bundle/sensible/plugin/sensible.vim
 filetype off
 " To disable a plugin, add it's bundle name to the following list
-let g:pathogen_disabled = ['vim-yaml-helper']
+let g:pathogen_disabled = ['vim-yaml-helper', 'copilot', 'vimade']
 if !has('gui_running')
     " call add(g:pathogen_disabled, 'example-vim-plugin')
 endif
@@ -54,13 +54,14 @@ let mapleader=","
 let &t_SI = "\<Esc>]50;CursorShape=1\x7"
 let &t_EI = "\<Esc>]50;CursorShape=0\x7"
 
-set <F15>=[1;5I
-set <F16>=[1;6I
+" Alacritty sends Ctrl+Tab / Ctrl+Shift+Tab as CSI-u (\e[9;5u, \e[9;6u), which
+" both herdr and tmux parse. tmux only forwards them to apps that ask for
+" modifyOtherKeys, and vim does not ask for it under TERM=tmux-256color.
+if exists('$TMUX')
+  let &t_TI = "\<Esc>[>4;2m"
+  let &t_TE = "\<Esc>[>4;m"
+endif
 set <F18>=
-map <F15> <C-Tab>
-map <F16> <C-S-Tab>
-imap <F15> <C-Tab>
-imap <F16> <C-S-Tab>
 cnoremap <M-BS> 
 cnoremap <F18> 
 inoremap <M-BS> 
@@ -262,6 +263,7 @@ vnoremap <leader>sf ! sqlformat -r -k upper -<cr>
 
 " VIMADE {{{
 let g:vimade = {}
+let g:vimade.recipe = ['default', {'animate': v:false}]
 let g:vimade.fadelevel = 0.7
 " VIMADE }}}
 
