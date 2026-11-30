@@ -50,9 +50,11 @@ let g:ruby_path = system('rvm current')
 
 let mapleader=","
 
-"CHANGE CURSOR SHAPE IN DIFFRENT MODES
-let &t_SI = "\<Esc>]50;CursorShape=1\x7"
-let &t_EI = "\<Esc>]50;CursorShape=0\x7"
+" CHANGE CURSOR SHAPE IN DIFFERENT MODES (DECSCUSR: bar in insert,
+" underline in replace, block otherwise)
+let &t_SI = "\<Esc>[6 q"
+let &t_SR = "\<Esc>[4 q"
+let &t_EI = "\<Esc>[2 q"
 
 " Alacritty sends Ctrl+Tab / Ctrl+Shift+Tab as CSI-u (\e[9;5u, \e[9;6u), which
 " both herdr and tmux parse. tmux only forwards them to apps that ask for
