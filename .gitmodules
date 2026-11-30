@@ -44,9 +44,6 @@
 [submodule "bundle/ultisnips"]
 	path = bundle/ultisnips
 	url = https://github.com/SirVer/ultisnips
-[submodule "bundle/youcompleteme"]
-	path = bundle/youcompleteme
-	url = https://github.com/Valloric/YouCompleteMe.git
 [submodule "bundle/airline"]
 	path = bundle/airline
 	url = https://github.com/bling/vim-airline.git
@@ -120,3 +117,6 @@
 [submodule "bundle/copilot"]
 	path = bundle/copilot
 	url = git@github.com:github/copilot.vim.git
+[submodule "bundle/lsp"]
+	path = bundle/lsp
+	url = https://github.com/yegappan/lsp.git

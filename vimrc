@@ -216,28 +216,55 @@ nmap <leader>gw :Gwrite<cr>
 nmap <leader>gc :Git commit<cr>
 " FUGITIVE }}}
 
-" VIM RUBY {{{
-if has("autocmd")
-  augroup vimRuby
-    autocmd!
-    autocmd FileType ruby,eruby set omnifunc=rubycomplete#Complete
-    autocmd FileType ruby,eruby let g:rubycomplete_buffer_loading = 1
-    autocmd FileType ruby,eruby let g:rubycomplete_rails = 1
-    autocmd FileType ruby,eruby let g:rubycomplete_classes_in_global = 1
-  augroup END
-end
-" VIM RUBY }}}
+" LSP {{{
+" Servers are registered only when their binary is on $PATH.
+let s:lsp_servers = [
+    \ #{name: 'rust-analyzer', filetype: ['rust'], path: 'rust-analyzer', args: [], syncInit: v:true},
+    \ #{name: 'ruby-lsp', filetype: ['ruby', 'eruby'], path: 'ruby-lsp', args: []},
+    \ #{name: 'pyright', filetype: ['python'], path: 'pyright-langserver', args: ['--stdio']},
+    \ #{name: 'clangd', filetype: ['c', 'cpp'], path: 'clangd', args: ['--background-index']},
+    \ #{name: 'gopls', filetype: ['go', 'gomod'], path: 'gopls', args: ['serve']},
+    \ #{name: 'tsserver', filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact'], path: 'typescript-language-server', args: ['--stdio']},
+    \ #{name: 'bashls', filetype: ['sh', 'bash'], path: 'bash-language-server', args: ['start']},
+    \ #{name: 'dockerls', filetype: ['dockerfile'], path: 'docker-langserver', args: ['--stdio']},
+    \ #{name: 'yamlls', filetype: ['yaml'], path: 'yaml-language-server', args: ['--stdio']},
+    \ #{name: 'terraformls', filetype: ['terraform', 'hcl'], path: 'terraform-ls', args: ['serve']},
+    \ #{name: 'vimls', filetype: ['vim'], path: 'vim-language-server', args: ['--stdio']},
+    \ #{name: 'hls', filetype: ['haskell', 'lhaskell'], path: 'haskell-language-server-wrapper', args: ['--lsp']},
+    \ ]
 
-" YOUCOMPLETEME {{{
-let g:ycm_rust_src_path = expand("~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/src/")
-let g:ycm_add_preview_to_completeopt = '0'
-let g:ycm_collect_identifiers_from_tags_files = 1
-nnoremap gd :YcmCompleter GoToDefinition<CR>
+function! s:LspSetup() abort
+    call LspOptionsSet(#{
+        \ completionMatcher: 'fuzzy',
+        \ ignoreMissingServer: v:true,
+        \ showDiagOnStatusLine: v:true,
+        \ ultisnipsSupport: v:true,
+        \ useBufferCompletion: v:true,
+        \ })
+    call LspAddServer(filter(copy(s:lsp_servers), 'executable(v:val.path)'))
+endfunction
+
+function! s:LspMappings() abort
+    nnoremap <buffer> <silent> gd <Cmd>LspGotoDefinition<CR>
+    nnoremap <buffer> <silent> gr <Cmd>LspShowReferences<CR>
+    nnoremap <buffer> <silent> K <Cmd>LspHover<CR>
+    nnoremap <buffer> <silent> [d <Cmd>LspDiag prev<CR>
+    nnoremap <buffer> <silent> ]d <Cmd>LspDiag next<CR>
+    nnoremap <buffer> <silent> <leader>dl <Cmd>LspDiag show<CR>
+    nnoremap <buffer> <silent> <leader>rn <Cmd>LspRename<CR>
+    nnoremap <buffer> <silent> <leader>ca <Cmd>LspCodeAction<CR>
+    nnoremap <buffer> <silent> <leader>lf <Cmd>LspFormat<CR>
+endfunction
+
+augroup lspConfig
+    autocmd!
+    autocmd User LspSetup call s:LspSetup()
+    autocmd User LspAttached call s:LspMappings()
+augroup END
+
 set completeopt-=preview
 set completeopt+=popup
-" load language server configuration
-source /home/jakub/dev/prv/lsp-examples/vimrc.generated
-" YOUCOMPLETEME }}}
+" LSP }}}
 
 " ULTISNIPS {{{
 let g:UltiSnipsExpandTrigger="<c-tab>"
