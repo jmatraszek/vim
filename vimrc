@@ -339,9 +339,21 @@ let g:spellfile_URL = 'http://ftp.vim.org/vim/runtime/spell'
 
 " AUTOCMD {{{
 if has("autocmd")
+    " Keep cursor, view and search history intact. Skip filetypes where
+    " trailing spaces mean something: markdown hard breaks, the mail "-- "
+    " signature separator, diff context lines.
+    function! s:StripTrailingSpaces() abort
+        if &binary || index(['markdown', 'mail', 'diff', 'gitsendemail'], &filetype) >= 0
+            return
+        endif
+        let l:view = winsaveview()
+        keeppatterns %s/\s\+$//e
+        call winrestview(l:view)
+    endfunction
+
     augroup removeTrailingSpaces
       autocmd!
-      autocmd BufWritePre * :%s/\s\+$//e
+      autocmd BufWritePre * call s:StripTrailingSpaces()
     augroup END
 
     augroup vimInMutt
