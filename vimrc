@@ -146,12 +146,6 @@ nmap <C-S-Tab> <Plug>AirlineSelectPrevTab
 let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
 " AIRLINE }}}
 
-" C-SUPPORT {{{
-let g:C_LocalTemplateFile = $HOME.'/.vim/bundle/c/c-support/templates/Templates'
-let g:C_GlobalTemplateFile = $HOME.'/.vim/bundle/c/c-support/templates/Templates'
-let g:C_MapLeader = ','
-" C-SUPPORT }}}
-
 " SYNTASTIC {{{
 let g:syntastic_enable_signs = 1
 let g:syntastic_quiet_messages = { "level": "warnings" }

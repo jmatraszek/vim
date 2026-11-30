@@ -4,23 +4,12 @@
 [submodule "bundle/rails"]
     path = bundle/rails
     url = https://github.com/tpope/vim-rails.git
-[submodule "bundle/vim-git"]
-    path = bundle/vim-git
-    url = https://github.com/tpope/vim-git.git
 [submodule "bundle/fugitive"]
     path = bundle/fugitive
     url = https://github.com/tpope/vim-fugitive.git
-[submodule "bundle/c"]
-    path = bundle/c
-    url = https://github.com/vim-scripts/c.vim.git
-    ignore = untracked
 [submodule "bundle/align"]
     path = bundle/align
     url = https://github.com/vim-scripts/Align.git
-    ignore = untracked
-[submodule "bundle/matchit"]
-    path= bundle/matchit
-    url = https://github.com/vim-scripts/matchit.zip.git
     ignore = untracked
 [submodule "bundle/syntastic"]
     path = bundle/syntastic
@@ -31,15 +20,9 @@
 [submodule "bundle/surround"]
     path = bundle/surround
     url = https://github.com/tpope/vim-surround.git
-[submodule "bundle/wombat"]
-	path = bundle/wombat
-	url = https://jmatraszek@github.com/jmatraszek/vim-wombat.git
 [submodule "bundle/tagbar"]
 	path = bundle/tagbar
 	url = https://github.com/majutsushi/tagbar.git
-[submodule "bundle/a"]
-	path = bundle/a
-	url = https://github.com/vim-scripts/a.vim.git
 [submodule "bundle/vim-gnupg"]
 	path = bundle/vim-gnupg
 	url = https://github.com/jamessan/vim-gnupg.git
@@ -67,15 +50,9 @@
 [submodule "bundle/youcompleteme"]
 	path = bundle/youcompleteme
 	url = https://github.com/Valloric/YouCompleteMe.git
-[submodule "bundle/gruvbox"]
-	path = bundle/gruvbox
-	url = https://github.com/morhetz/gruvbox.git
 [submodule "bundle/airline"]
 	path = bundle/airline
 	url = https://github.com/bling/vim-airline.git
-[submodule "bundle/neomru"]
-	path = bundle/neomru
-	url = https://github.com/Shougo/neomru.vim.git
 [submodule "bundle/sensible"]
 	path = bundle/sensible
 	url = https://github.com/tpope/vim-sensible.git
@@ -89,9 +66,6 @@
 	path = bundle/lexima
 	url = https://github.com/cohama/lexima.vim.git
 	ignore = untracked
-[submodule "bundle/rust-vim"]
-	path = bundle/rust-vim
-	url = https://github.com/rust-lang/rust.vim.git
 [submodule "bundle/airline-themes"]
 	path = bundle/airline-themes
 	url = https://github.com/vim-airline/vim-airline-themes.git
@@ -104,9 +78,6 @@
 [submodule "bundle/vim-yaml-helper"]
 	path = bundle/vim-yaml-helper
 	url = https://github.com/lmeijvogel/vim-yaml-helper.git
-[submodule "bundle/vim-tmux"]
-	path = bundle/vim-tmux
-	url = https://github.com/tmux-plugins/vim-tmux.git
 [submodule "bundle/vimux"]
 	path = bundle/vimux
 	url = git@github.com:benmills/vimux.git
@@ -116,9 +87,6 @@
 [submodule "bundle/yank-code"]
 	path = bundle/yank-code
 	url = git@github.com:AaronLasseigne/yank-code.git
-[submodule "bundle/vim-bracketed-paste"]
-	path = bundle/vim-bracketed-paste
-	url = git@github.com:ConradIrwin/vim-bracketed-paste.git
 [submodule "bundle/splitjoin"]
 	path = bundle/splitjoin
 	url = git@github.com:AndrewRadev/splitjoin.vim.git
