@@ -20,7 +20,16 @@ filetype plugin indent on
 set hidden
 set showmode
 set backup " keep a backup file
-set backupdir=~/.tmp-vim
+" trailing // names files after their full path, so same-named files from
+" different projects do not overwrite each other
+set backupdir=~/.tmp-vim//
+set directory=~/.tmp-vim/swap//
+for s:dir in [&backupdir, &directory]
+    let s:dir = expand(substitute(s:dir, '/\+$', '', ''))
+    if !isdirectory(s:dir)
+        call mkdir(s:dir, 'p', 0700)
+    endif
+endfor
 set history=500 " keep 50 lines of command line history
 set showmatch "show matching brackets/parenthesis
 set incsearch " do incremental searching
