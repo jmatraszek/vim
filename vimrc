@@ -1,20 +1,77 @@
 " vim:fdm=marker:foldenable
 
-" PATHOGEN {{{
-source ~/.vim/bundle/pathogen/autoload/pathogen.vim
-" source sensible on its own so it is possible to overwrite tags
-source ~/.vim/bundle/sensible/plugin/sensible.vim
-filetype off
-" To disable a plugin, add it's bundle name to the following list
-let g:pathogen_disabled = ['vim-yaml-helper', 'copilot', 'vimade']
-if !has('gui_running')
-    " call add(g:pathogen_disabled, 'example-vim-plugin')
+" PLUGINS {{{
+" Plugins live in ~/.vim/plugged (gitignored). Versions are pinned in
+" plug.lock.vim: restore with `vim -S ~/.vim/plug.lock.vim`, refresh after
+" :PlugUpdate with `:PlugSnapshot! ~/.vim/plug.lock.vim`.
+call plug#begin('~/.vim/plugged')
+
+" defaults
+Plug 'tpope/vim-sensible'
+
+" UI
+Plug 'romainl/Apprentice'
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'TaDaa/vimade', { 'on': ['VimadeEnable', 'VimadeToggle'] }
+
+" navigation
+Plug 'Yggdroot/LeaderF', { 'do': ':LeaderfInstallCExtension' }
+Plug 'lambdalisue/fern.vim'
+Plug 'lambdalisue/fern-git-status.vim'
+Plug 'lambdalisue/fern-renderer-nerdfont.vim'
+Plug 'lambdalisue/glyph-palette.vim'
+Plug 'lambdalisue/nerdfont.vim'
+Plug 'mcchrish/nnn.vim'
+Plug 'preservim/tagbar'
+Plug 'ludovicchabant/vim-gutentags'
+Plug 'mbbill/undotree'
+
+" git
+Plug 'tpope/vim-fugitive'
+Plug 'mhinz/vim-signify'
+
+" editing
+Plug 'tpope/vim-abolish'
+Plug 'tpope/vim-repeat'
+Plug 'tpope/vim-sleuth'
+Plug 'tpope/vim-surround'
+Plug 'cohama/lexima.vim'
+Plug 'junegunn/vim-easy-align'
+Plug 'AndrewRadev/splitjoin.vim'
+Plug 'maxbrunsfeld/vim-yankstack'
+Plug 'moll/vim-bbye'
+Plug 'AaronLasseigne/yank-code'
+
+" completion, LSP, snippets
+Plug 'yegappan/lsp'
+Plug 'SirVer/ultisnips'
+Plug 'honza/vim-snippets'
+Plug 'github/copilot.vim', { 'on': 'Copilot' }
+
+" languages
+Plug 'sheerun/vim-polyglot'
+Plug 'vim-ruby/vim-ruby'
+Plug 'tpope/vim-rails'
+Plug 'chrisbra/csv.vim'
+Plug 'jamessan/vim-gnupg'
+" not loaded, use :call plug#load('vim-yaml-helper')
+Plug 'lmeijvogel/vim-yaml-helper', { 'on': [] }
+
+" tools
+Plug 'preservim/vimux'
+
+call plug#end()
+
+" install missing plugins on first start
+if !empty(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
-call pathogen#infect()
-call pathogen#helptags()
-filetype plugin indent on
-" PATHOGEN }}}
+" source sensible now, not after vimrc, so settings below can override it
+" (e.g. the tags it would prepend)
+runtime! plugin/sensible.vim
+" PLUGINS }}}
 
 " BASIC SETTINGS {{{
 set hidden
