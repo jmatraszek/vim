@@ -37,7 +37,6 @@ set wildignore+=*.o,*.obj,.git,public/system,build/**
 set number
 set fencs=utf8
 set enc=utf8
-set tenc=utf8
 set mouse=a " select using mouse with shift pressed on
 set formatoptions=tcqomM
 set autoindent
@@ -47,11 +46,9 @@ set smarttab
 set nolist
 set listchars=tab:▸\ ,eol:¬
 set foldmethod=indent
-set regexpengine=1 " https://stackoverflow.com/a/16920294
 set nofoldenable
 set updatetime=100
 set lazyredraw
-set pastetoggle=<F4>
 set tags=.vimtags;/
 set shiftround " https://vimtricks.com/p/ensuring-aligned-indentation/
 
@@ -118,9 +115,6 @@ if has("gui_running")
     set guifont=Iosevka\ Regular\ 10
     set guioptions=aegit " no toolbar or menu
     set guiheadroom=0
-else
-    set nopaste
-    set ttyfast
 endif
 " GUI }}}
 
@@ -345,32 +339,28 @@ if !has('gui_running')
   highlight clear SpellLocal
   highlight SpellLocal term=underline cterm=underline
 end
-" where it should get the dictionary files
-let g:spellfile_URL = 'http://ftp.vim.org/vim/runtime/spell'
 " PROSE }}}
 
 " AUTOCMD {{{
-if has("autocmd")
-    " Keep cursor, view and search history intact. Skip filetypes where
-    " trailing spaces mean something: markdown hard breaks, the mail "-- "
-    " signature separator, diff context lines.
-    function! s:StripTrailingSpaces() abort
-        if &binary || index(['markdown', 'mail', 'diff', 'gitsendemail'], &filetype) >= 0
-            return
-        endif
-        let l:view = winsaveview()
-        keeppatterns %s/\s\+$//e
-        call winrestview(l:view)
-    endfunction
+" Keep cursor, view and search history intact. Skip filetypes where
+" trailing spaces mean something: markdown hard breaks, the mail "-- "
+" signature separator, diff context lines.
+function! s:StripTrailingSpaces() abort
+    if &binary || index(['markdown', 'mail', 'diff', 'gitsendemail'], &filetype) >= 0
+        return
+    endif
+    let l:view = winsaveview()
+    keeppatterns %s/\s\+$//e
+    call winrestview(l:view)
+endfunction
 
-    augroup removeTrailingSpaces
-      autocmd!
-      autocmd BufWritePre * call s:StripTrailingSpaces()
-    augroup END
+augroup removeTrailingSpaces
+  autocmd!
+  autocmd BufWritePre * call s:StripTrailingSpaces()
+augroup END
 
-    augroup vimInMutt
-        autocmd!
-        autocmd BufRead /tmp/neomutt* :source ~/.vim/mail.vim
-    augroup END
-endif
+augroup vimInMutt
+    autocmd!
+    autocmd BufRead /tmp/neomutt* :source ~/.vim/mail.vim
+augroup END
 " AUTOCMD }}}
