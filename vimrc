@@ -255,6 +255,9 @@ let g:UltiSnipsListSnippets="<c-l>"
 
 " GUTENTAGS {{{
 let g:gutentags_ctags_tagfile = '.vimtags'
+" index only files rg would search: respects .gitignore, so node_modules,
+" build output and installed plugins stay out of the tags file
+let g:gutentags_file_list_command = 'rg --files'
 " GUTENTAGS }}}
 "
 " SQLFMT {{{
