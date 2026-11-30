@@ -146,12 +146,6 @@ nmap <C-S-Tab> <Plug>AirlineSelectPrevTab
 let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
 " AIRLINE }}}
 
-" SYNTASTIC {{{
-let g:syntastic_enable_signs = 1
-let g:syntastic_quiet_messages = { "level": "warnings" }
-let g:syntastic_auto_loc_list = 1
-" SYNTASTIC }}}
-
 " LEADERF {{{
 " don't show the help in normal mode
 let g:Lf_HideHelp = 1
