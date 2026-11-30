@@ -222,7 +222,7 @@ nmap <silent> <Leader>tg :TagbarToggle<CR>
 
 " FUGITIVE {{{
 nmap <leader>gw :Gwrite<cr>
-nmap <leader>gc :Gcommit<cr>
+nmap <leader>gc :Git commit<cr>
 " FUGITIVE }}}
 
 " VIM RUBY {{{
