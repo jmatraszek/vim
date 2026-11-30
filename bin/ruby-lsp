@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run ruby-lsp on the system ruby with the bundle from ~/.vim/lsp/ruby, so it
+# works without the project's ruby version or gems (projects run in Docker).
+# Gems are installed on first start and again after a system ruby upgrade.
+set -e
+
+root=$(dirname "$(readlink -f "$0")")/..
+
+# drop rvm/rbenv/asdf state so /usr/bin/ruby and its bundler are used
+unset GEM_HOME GEM_PATH RUBY_VERSION RUBYOPT RUBYLIB BUNDLE_BIN_PATH
+PATH=/usr/bin:$PATH
+export PATH
+
+export BUNDLE_GEMFILE="$root/lsp/ruby/Gemfile"
+export BUNDLE_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/vim-ruby-lsp"
+
+# stdout is the LSP channel, keep bundler output off it
+bundle check >/dev/null 2>&1 || bundle install --quiet >&2
+exec bundle exec ruby-lsp "$@"

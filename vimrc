@@ -274,20 +274,34 @@ nmap <leader>gc :Git commit<cr>
 " FUGITIVE }}}
 
 " LSP {{{
-" Servers are registered only when their binary is on $PATH.
+" Servers are registered only when their binary is on $PATH. With several
+" servers for one filetype, the first one defined handles navigation and
+" completion, later ones fill in what it lacks (formatting); diagnostics from
+" all of them are merged.
 let s:lsp_servers = [
-    \ #{name: 'rust-analyzer', filetype: ['rust'], path: 'rust-analyzer', args: [], syncInit: v:true},
-    \ #{name: 'ruby-lsp', filetype: ['ruby', 'eruby'], path: 'ruby-lsp', args: []},
+    \ #{name: 'ruby-lsp', filetype: ['ruby', 'eruby'], path: expand('~/.vim/bin/ruby-lsp'), args: [],
+    \   initializationOptions: #{formatter: 'rubocop', linters: ['rubocop']}},
+    \ #{name: 'terraformls', filetype: ['terraform', 'terraform-vars', 'hcl'], path: 'terraform-ls', args: ['serve']},
+    \ #{name: 'tflint', filetype: ['terraform'], path: 'tflint', args: ['--langserver']},
+    \ #{name: 'ansiblels', filetype: ['yaml.ansible'], path: 'ansible-language-server', args: ['--stdio'],
+    \   workspaceConfig: #{ansible: #{
+    \     ansible: #{path: 'ansible'},
+    \     python: #{interpreterPath: 'python3'},
+    \     validation: #{enabled: v:true, lint: #{enabled: v:true, path: 'ansible-lint'}}}}},
+    \ #{name: 'yamlls', filetype: ['yaml'], path: 'yaml-language-server', args: ['--stdio'],
+    \   workspaceConfig: #{yaml: #{schemaStore: #{enable: v:true, url: 'https://www.schemastore.org/api/json/catalog.json'}}}},
+    \ #{name: 'marksman', filetype: ['markdown'], path: 'marksman', args: ['server']},
+    \ #{name: 'rumdl', filetype: ['markdown'], path: 'rumdl', args: ['server']},
+    \ #{name: 'rust-analyzer', filetype: ['rust'], path: 'rust-analyzer', args: [], syncInit: v:true,
+    \   initializationOptions: #{check: #{command: 'clippy'}}},
     \ #{name: 'pyright', filetype: ['python'], path: 'pyright-langserver', args: ['--stdio']},
+    \ #{name: 'ruff', filetype: ['python'], path: 'ruff', args: ['server']},
+    \ #{name: 'bashls', filetype: ['sh', 'bash'], path: 'bash-language-server', args: ['start']},
+    \ #{name: 'dockerls', filetype: ['dockerfile'], path: 'docker-langserver', args: ['--stdio']},
     \ #{name: 'clangd', filetype: ['c', 'cpp'], path: 'clangd', args: ['--background-index']},
     \ #{name: 'gopls', filetype: ['go', 'gomod'], path: 'gopls', args: ['serve']},
     \ #{name: 'tsserver', filetype: ['javascript', 'javascriptreact', 'typescript', 'typescriptreact'], path: 'typescript-language-server', args: ['--stdio']},
-    \ #{name: 'bashls', filetype: ['sh', 'bash'], path: 'bash-language-server', args: ['start']},
-    \ #{name: 'dockerls', filetype: ['dockerfile'], path: 'docker-langserver', args: ['--stdio']},
-    \ #{name: 'yamlls', filetype: ['yaml'], path: 'yaml-language-server', args: ['--stdio']},
-    \ #{name: 'terraformls', filetype: ['terraform', 'hcl'], path: 'terraform-ls', args: ['serve']},
     \ #{name: 'vimls', filetype: ['vim'], path: 'vim-language-server', args: ['--stdio']},
-    \ #{name: 'hls', filetype: ['haskell', 'lhaskell'], path: 'haskell-language-server-wrapper', args: ['--lsp']},
     \ ]
 
 function! s:LspSetup() abort
