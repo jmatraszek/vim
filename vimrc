@@ -335,6 +335,11 @@ augroup END
 
 set completeopt-=preview
 set completeopt+=popup
+
+" cycle completion candidates like YCM did: each one is inserted as you
+" move, keep typing to accept
+inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 " LSP }}}
 
 " ULTISNIPS {{{
