@@ -315,7 +315,8 @@ map <C-k> <C-w>k
 map <C-l> <C-w>l
 
 map Q gqap
-map gn :nohlsearch<CR>
+" gn is the built-in "operate on next match" motion, do not shadow it
+nnoremap <silent> <leader><space> :nohlsearch<CR>
 map <silent> <A-]> :pop<CR>
 cmap w!! w !sudo tee % >/dev/null
 
