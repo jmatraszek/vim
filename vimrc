@@ -46,8 +46,6 @@ set pastetoggle=<F4>
 set tags=.vimtags;/
 set shiftround " https://vimtricks.com/p/ensuring-aligned-indentation/
 
-let g:ruby_path = system('rvm current')
-
 let mapleader=","
 
 " CHANGE CURSOR SHAPE IN DIFFERENT MODES (DECSCUSR: bar in insert,
