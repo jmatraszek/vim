@@ -304,6 +304,16 @@ let g:vimade.fadelevel = 0.7
 map <leader>y <plug>YankCode
 " YANKCODE }}}
 
+" COMMENT {{{
+" built-in replacement for vim-commentary (gc, gcc), Vim 9.1+
+packadd! comment
+" COMMENT }}}
+
+" EASY ALIGN {{{
+xmap ga <Plug>(EasyAlign)
+nmap ga <Plug>(EasyAlign)
+" EASY ALIGN }}}
+
 " COPILOT {{{
 imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
 let g:copilot_no_tab_map = v:true

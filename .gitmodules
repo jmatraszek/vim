@@ -7,10 +7,6 @@
 [submodule "bundle/fugitive"]
     path = bundle/fugitive
     url = https://github.com/tpope/vim-fugitive.git
-[submodule "bundle/align"]
-    path = bundle/align
-    url = https://github.com/vim-scripts/Align.git
-    ignore = untracked
 [submodule "bundle/repeat"]
     path = bundle/repeat
     url = https://github.com/tpope/vim-repeat.git
@@ -29,9 +25,6 @@
 [submodule "bundle/yankstack"]
 	path = bundle/yankstack
 	url = https://github.com/maxbrunsfeld/vim-yankstack.git
-[submodule "bundle/vim-commentary"]
-	path = bundle/vim-commentary
-	url = https://github.com/tpope/vim-commentary.git
 [submodule "bundle/sleuth"]
 	path = bundle/sleuth
 	url = https://github.com/tpope/vim-sleuth.git
@@ -120,3 +113,6 @@
 [submodule "bundle/lsp"]
 	path = bundle/lsp
 	url = https://github.com/yegappan/lsp.git
+[submodule "bundle/easy-align"]
+	path = bundle/easy-align
+	url = https://github.com/junegunn/vim-easy-align.git
