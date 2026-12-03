@@ -31,8 +31,8 @@ and listed in the PLUGINS section of `vimrc`, grouped by function.
 *   Add: add a `Plug` line, then run `:PlugInstall`.
 *   Remove: delete the `Plug` line and its configuration, then run
     `:PlugClean`.
-*   Plugins declared with `'on'` are loaded on demand, e.g. copilot on
-    `:Copilot`.
+*   Plugins declared with `'on'` are loaded on demand, e.g.
+    vim-yaml-helper with `:call plug#load('vim-yaml-helper')`.
 
 
 ## Update

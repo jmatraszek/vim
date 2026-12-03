@@ -5,7 +5,6 @@
 
 silent! let g:plugs['Apprentice'].commit = '2a4557410fe6b5e3906c5290d42c4e4d8813b0d8'
 silent! let g:plugs['LeaderF'].commit = '568a78b100db71a03b50e25489c88704796a0bb8'
-silent! let g:plugs['copilot.vim'].commit = 'a12fd5672110c8aa7e3c8419e28c96943ca179be'
 silent! let g:plugs['csv.vim'].commit = '375c1a81a4f186ce8949824f3b87ddc6727a63af'
 silent! let g:plugs['fern-git-status.vim'].commit = '151336335d3b6975153dad77e60049ca7111da8e'
 silent! let g:plugs['fern-renderer-nerdfont.vim'].commit = '325629c68eb543229715b68920fbcb92b206beb6'

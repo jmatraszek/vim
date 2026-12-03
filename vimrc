@@ -47,7 +47,6 @@ Plug 'AaronLasseigne/yank-code'
 Plug 'yegappan/lsp'
 Plug 'SirVer/ultisnips'
 Plug 'honza/vim-snippets'
-Plug 'github/copilot.vim', { 'on': 'Copilot' }
 
 " languages
 Plug 'sheerun/vim-polyglot'
@@ -389,11 +388,6 @@ packadd! comment
 xmap ga <Plug>(EasyAlign)
 nmap ga <Plug>(EasyAlign)
 " EASY ALIGN }}}
-
-" COPILOT {{{
-imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
-let g:copilot_no_tab_map = v:true
-" }}}
 
 " KEY MAPPING {{{
 " moving in a right way :)
